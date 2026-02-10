@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Riya 🧸</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6a85ff, #89f7fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 320px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      background: white;
+      color: #4a6cff;
+      border-radius: 25px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .heart {
+      font-size: 70px;
+      animation: beat 1s infinite;
+      display: none;
+      margin: 20px 0;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.2); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .teddy {
+      font-size: 80px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="title">Hey Riya 😊</h1>
+    <p id="text">Tap below… I made something fun for you 👇</p>
+
+    <button class="btn" id="actionBtn">Tap Me</button>
+
+    <div class="heart" id="heart">💙</div>
+
+    <div class="hidden" id="finalMessage">
+      <div class="teddy">🧸</div>
+      <h2>Happy Teddy Day Riya!</h2>
+      <p>
+        This teddy is just a small reminder  
+        of friendship, good vibes  
+        and lots of smiles 😄
+      </p>
+      <p>— Vivek</p>
+    </div>
+  </div>
+
+  <!-- Heartbeat sound -->
+  <audio id="heartbeatAudio" preload="auto">
+    <source src="https://www.soundjay.com/human/heartbeat-01.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let step = 0;
+    const btn = document.getElementById("actionBtn");
+    const text = document.getElementById("text");
+    const heart = document.getElementById("heart");
+    const title = document.getElementById("title");
+    const finalMessage = document.getElementById("finalMessage");
+    const heartbeatAudio = document.getElementById("heartbeatAudio");
+
+    btn.addEventListener("click", () => {
+      // Mobile vibration
+      if (navigator.vibrate) {
+        navigator.vibrate([150, 80, 150]);
+      }
+
+      step++;
+
+      if (step === 1) {
+        text.innerText = "Just a little interactive surprise 😄";
+      }
+
+      else if (step === 2) {
+        heart.style.display = "block";
+        text.innerText = "Even friends need good vibes 💙";
+        heartbeatAudio.play();
+      }
+
+      else if (step === 3) {
+        text.innerText = "Almost there… one last tap!";
+      }
+
+      else if (step === 4) {
+        title.innerText = "Surprise 🎉";
+        text.innerText = "";
+        btn.style.display = "none";
+        heart.style.display = "none";
+        heartbeatAudio.pause();
+        finalMessage.classList.remove("hidden");
+      }
+    });
+  </script>
+
+</body>
+</html>
